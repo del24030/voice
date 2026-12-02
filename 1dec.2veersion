@@ -177,3 +177,220 @@ git status --short
 Then inspect the server error.
 
 Your existing installation is already configured and working through the initial Drama 3 GPU-loading stage. Preserve it rather than starting over.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Absolutely. Here's your **Rexburg Cuts AI Receptionist startup cheat sheet**. Save this somewhere so tomorrow you can get everything running without digging through old conversations.
+
+# 🎙️ Rexburg Cuts — Daily Startup Guide
+
+## 1\. Open Terminal 1 — Fish Audio Drama 3
+
+This is the voice-generation engine. It needs to start first.
+
+bash
+
+```bash
+cd ~/fish-audio/dgxspark.fish-speech
+
+source environments/dgx-spark/.venv/bin/activate
+
+./start.sh --model fishaudio/drama-3
+```
+
+Wait until you see:
+
+text
+
+```text
+Startup done, listening server at http://0.0.0.0:8080
+```
+
+Verify it is running:
+
+bash
+
+```bash
+curl http://127.0.0.1:8080/v1/health
+```
+
+Expected:
+
+json
+
+```json
+{"status":"ok"}
+```
+
+**Leave Terminal 1 running.**
+
+---
+
+## 2\. Open Terminal 2 — AI Receptionist
+
+This starts the actual LiveKit AI agent.
+
+bash
+
+```bash
+cd ~/cse455-receptionist
+
+source .venv-livekit/bin/activate
+
+python livekit_receptionist.py dev
+```
+
+The receptionist uses:
+
+- Qwen3-ASR 1.7B — understands customer speech.
+- Qwen3.8 27B — processes questions and generates responses.
+- Fish Audio Drama 3 — generates spoken responses.
+- Silero VAD — detects when customers finish speaking.
+- LiveKit — handles real-time audio communication.
+
+**Leave Terminal 2 running.**
+
+---
+
+## 3\. Open Terminal 3 — Token Server
+
+This allows the website to obtain LiveKit connection credentials.
+
+bash
+
+```bash
+cd ~/cse455-receptionist
+
+source .venv-livekit/bin/activate
+
+python token_server.py
+```
+
+Expected:
+
+text
+
+```text
+Token server listening on port 8000
+```
+
+The actual HTTP port is **8001**.
+
+**Leave Terminal 3 running.**
+
+---
+
+## 4\. Open Terminal 4 — Frontend Website
+
+bash
+
+```bash
+cd ~/cse455-receptionist/frontend
+
+npm run dev -- --host 0.0.0.0
+```
+
+Expected address:
+
+text
+
+```text
+http://localhost:5173
+```
+
+Open that address in Firefox.
+
+You should see the Rexburg Cuts receptionist website.
+
+---
+
+# 5\. Test Everything
+
+Once all four terminals are running:
+
+1. Open the website.
+2. Click **Start Conversation**.
+3. Allow microphone access.
+4. Wait for the receptionist greeting.
+5. Ask: "How much is a haircut?"
+6. Ask: "What time do you close?"
+7. Ask: "Do you offer beard trims?"
+8. Test interrupting the AI while it speaks.
+9. Click End Conversation.
+
+Expected business information:
+
+| Service | Price |
+| --- | --- |
+| Haircut | $25 |
+| Beard trim | $15 |
+| Haircut duration | 30 minutes |
+| Business hours | Mon–Sat, 9 AM–6 PM |
+| Sunday | Closed |
+
+Remember: This is a demonstration. We do not have a connected appointment calendar.
+
+---
+
+# 6\. Important: Where Everything Lives
+
+You have two main project directories.
+
+| Component | Location |
+| --- | --- |
+| Main receptionist | `~/cse455-receptionist` |
+| LiveKit agent | `~/cse455-receptionist/livekit_receptionist.py` |
+| Fish API client | `~/cse455-receptionist/fishapi.py` |
+| Token server | `~/cse455-receptionist/token_server.py` |
+| React website | `~/cse455-receptionist/frontend` |
+| Environment variables | `~/cse455-receptionist/.env.local` |
+| Qwen ASR | `~/cse455-receptionist/third_party/qwen-asr` |
+| Fish Speech | `~/fish-audio/dgxspark.fish-speech` |
+| Drama 3 model | Hugging Face cache |
+
+**Important:** Never share `.env.local` publicly. It contains your LiveKit credentials.
+
+---
+
+# 7\. Tomorrow's Quick Checklist
+
+You need four terminals:
+
+| Terminal | What to run |
+| --- | --- |
+| 1 | Fish Audio Drama 3 |
+| 2 | LiveKit receptionist |
+| 3 | Token server |
+| 4 | React frontend |
+
+Start them in that order.
+
+You do NOT need to:
+
+- Reinstall Python packages.
+- Download Drama 3 again.
+- Rebuild the React frontend.
+- Reinstall LiveKit.
+- Reinstall Ollama models.
+
+Everything is already installed.
+
+# 8\. What We're Doing Next
+
+Once we confirm the receptionist works end-to-end, our next development priorities are:
+
+1. **Fix conversation quality:** Make the receptionist sound natural and respond reliably.
+2. **Improve latency:** Reduce the time between a customer speaking and the AI responding.
+3. **Improve interruptions:** Make conversations feel more like talking to a real receptionist.
+4. **Improve the website:** Polish the interface and connection status.
+5. **Final testing:** Prepare a reliable end-to-end project demonstration.
+
+### My recommendation
+
+Tomorrow, don't start changing code immediately.
+
+First, get all four terminals running and complete one successful conversation.
+
+Then we'll work on improving the actual receptionist rather than spending another session troubleshooting installations.
+
+**Your project is past the installation stage. Tomorrow should be about making the AI receptionist better.** 🚀
