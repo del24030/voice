@@ -1,0 +1,179 @@
+# DGX Spark – Fish Audio Drama 3 Quick Start Guide
+
+Here is everything you need to know to find your project, activate it, and start Fish Audio Drama 3 again without repeating the installation and configuration process.
+
+## 1\. Where everything is located
+
+Your project is here:
+
+bash
+
+```bash
+~/fish-audio/dgxspark.fish-speech
+```
+
+Important files and folders:
+
+| Item | Location |
+| --- | --- |
+| Main project | `~/fish-audio/dgxspark.fish-speech` |
+| Startup script | `start.sh` |
+| API startup script | `start-api.sh` |
+| Python environment | `environments/dgx-spark/.venv` |
+| Downloaded Drama 3 model | `~/.cache/huggingface/hub/` |
+| Drama 3 model configuration | `~/.cache/huggingface/hub/models--fishaudio--drama-3/` |
+| WebUI | `awesome_webui/dist/` |
+| Reference audio | `female_clean.wav` |
+| Generated audio | `final_receptionist.wav` |
+
+## 2\. How to start Drama 3 again
+
+Every time you connect to your DGX Spark through SSH:
+
+**Step 1 — Navigate to the project**
+
+bash
+
+```bash
+cd ~/fish-audio/dgxspark.fish-speech
+```
+
+**Step 2 — Start Drama 3**
+
+bash
+
+```bash
+./start.sh --model fishaudio/drama-3
+```
+
+That's it\!
+
+You do NOT need to:
+
+- Reinstall PyTorch.
+- Reinstall CUDA.
+- Download Drama 3 again.
+- Rebuild the WebUI.
+- Recreate the Python environment.
+
+Those components are already installed.
+
+The model is cached locally, so subsequent startups should be considerably faster.
+
+## 3\. Access the WebUI
+
+Once the server reports:
+
+text
+
+```text
+Application startup complete.
+```
+
+Open your browser on the DGX Spark:
+
+text
+
+```text
+http://localhost:8080/ui
+```
+
+If accessing remotely, use an SSH tunnel from your computer:
+
+bash
+
+```bash
+ssh -L 8080:127.0.0.1:8080 YOUR_USERNAME@YOUR_SPARK_IP
+```
+
+Then open:
+
+text
+
+```text
+http://localhost:8080/ui
+```
+
+## 4\. Check whether the server is running
+
+In another terminal:
+
+bash
+
+```bash
+nvidia-smi
+```
+
+Check the API:
+
+bash
+
+```bash
+curl -I http://127.0.0.1:8080/
+```
+
+## 5\. Stop the server
+
+Go to the terminal running Drama 3 and press:
+
+text
+
+```text
+CTRL + C
+```
+
+This safely stops the API server.
+
+## 6\. Important settings to remember
+
+Your working configuration:
+
+| Component | Configuration |
+| --- | --- |
+| Hardware | NVIDIA DGX Spark |
+| GPU | NVIDIA GB10 |
+| CUDA | 13.0 |
+| PyTorch | 2.10.0+cu130 |
+| Python | 3.12 |
+| Model | Fish Audio Drama 3 |
+| Model precision | BF16 backbone / FP8 experts |
+| GPU device | cuda:0 |
+| API port | 8080 |
+
+**Important:** Drama 3 does not support `--compile`. Don't add that flag.
+
+Also, use reference audio when generating speech. Your project documentation indicates that Drama 3 is considerably more reliable with a reference voice.
+
+---
+
+## ⭐ Your one-command startup shortcut
+
+You can save this as your personal startup command:
+
+bash
+
+```bash
+cd ~/fish-audio/dgxspark.fish-speech && ./start.sh --model fishaudio/drama-3
+```
+
+**Bookmark this command.** This is the only command you should normally need to restart Drama 3.
+
+### If something goes wrong
+
+Don't reinstall anything immediately.
+
+First check:
+
+bash
+
+```bash
+cd ~/fish-audio/dgxspark.fish-speech
+
+nvidia-smi
+
+git status --short
+```
+
+Then inspect the server error.
+
+Your existing installation is already configured and working through the initial Drama 3 GPU-loading stage. Preserve it rather than starting over.
