@@ -1,0 +1,59 @@
+              USER
+               |
+               v
+        REACT FRONTEND
+               |
+               v
+          LIVEKIT
+               |
+               v
+      PYTHON AGENT BACKEND
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+     QWEN    QWEN    QWEN
+      ASR     LLM     TTS
+       |       |       |
+       |       |       |
+       |       |       |
+       |       v       |
+       |    RESPONSE   |
+       |       |       |
+       |       v       |
+       |    DRAMA-3    |
+       |     TTS       |
+       |       |       |
+       +-------+-------+
+               |
+               v
+         LIVEKIT AUDIO
+               |
+               v
+              USER
+
+
+
+
+              
+| Component | Technology | Status |
+|---|---|---|
+| AI Brain (LLM) | Qwen3.8:27B via Ollama | Installed |
+| Speech-to-Text | Qwen3-ASR-1.7B | Integrated in backend |
+| Text-to-Speech | Fish Audio Drama-3 | Downloaded |
+| Alternative TTS | Qwen3-TTS-1.7B | Downloaded |
+| Voice Orchestration | LiveKit Agents | Integrated |
+| Frontend | React + Vite | Present |
+| Backend | Python | Present |
+
+
+
+Component	Technology	Status
+AI brain	Qwen3.8:27B	Integrated
+STT	Qwen3-ASR-1.7B	Integrated
+TTS	Fish Audio Drama-3	Integrated in backend
+VAD	Silero	Integrated
+Voice orchestration	LiveKit Agents	Integrated
+Frontend	React + Vite	Present
+Backend	Python	Present
+Booking system	Not implemented	Pending
